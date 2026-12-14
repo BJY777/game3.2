@@ -305,7 +305,7 @@
                     </div>
                 </div>
                 <div id="monster-speed-badge" class="hidden text-[10px] font-bold text-red-300 bg-red-950/70 border border-red-800/60 px-2 py-1 rounded text-center whitespace-nowrap">
-                    ⚡ 원혼 고유 속도 1.2x (달리기 불가)
+                    ⚡ 원혼 고유 속도 1.3x (달리기 불가)
                 </div>
                 <div id="battery-bar-wrapper">
                     <div class="flex justify-between text-[10px] text-amber-300/80 mb-0.5 whitespace-nowrap">
@@ -471,7 +471,7 @@
                 </div>
 
                 <div class="bg-red-950/30 border border-red-900/50 rounded-xl p-3 text-[11px] text-red-200/90 leading-relaxed">
-                    🔒 <strong>플레이 규칙 요약:</strong> 매 판 <strong>조각 8개와 탈출구 위치가 무작위</strong>로 배정되며, <strong>조각이 1개 남으면 1분마다 위치가 이동</strong>합니다. 술래는 달리기 없이 <strong>기본 속도가 1.2배 빠릅니다.</strong>
+                    🔒 <strong>플레이 규칙 요약:</strong> 매 판 <strong>출구와 조각 8개 위치가 서로 멀리 떨어져 무작위</strong>로 배정되며, <strong>조각이 1개 남으면 1분마다 위치가 이동</strong>합니다. 술래는 달리기 없이 <strong>기본 속도가 1.3배 빠릅니다.</strong>
                 </div>
             </div>
 
@@ -491,14 +491,14 @@
         <div class="max-w-2xl w-full bg-neutral-950/92 border border-red-950/80 rounded-2xl p-4 sm:p-6 shadow-[0_0_70px_rgba(127,29,29,0.35)] my-auto">
             <div class="flex flex-wrap justify-center gap-2 mb-2">
                 <span class="px-3 py-1 rounded-full bg-red-950/70 border border-red-800/60 text-red-300 text-[11px] font-semibold">
-                    🌐 P2P 멀티플레이어 • 모바일 가로 최적화 • 마지막 조각 1분 이동 • 술래 1.2x 속도
+                    🌐 P2P 멀티플레이어 • 랜덤 출구/조각 분산 스폰 • 마지막 조각 1분 이동 • 술래 1.3x 속도
                 </span>
             </div>
 
             <h1 class="horror-font text-2xl sm:text-4xl font-black text-red-600 tracking-wider mb-1 glitch-title">
                 심연의 복도: 온라인
             </h1>
-            <p class="text-[10px] sm:text-[11px] text-neutral-500 tracking-[0.22em] uppercase mb-3 sm:mb-4">1 KILLER (1.2X SPEED / NO SPRINT) VS SURVIVORS • LANDSCAPE OPTIMIZED</p>
+            <p class="text-[10px] sm:text-[11px] text-neutral-500 tracking-[0.22em] uppercase mb-3 sm:mb-4">1 KILLER (1.3X SPEED / NO SPRINT) VS SURVIVORS • RANDOMIZED EXIT &amp; SHARDS</p>
 
             <!-- STEP 1: 방 만들기 / 방 코드 입장 선택 패널 -->
             <div id="lobby-entry-panel" class="space-y-3.5 text-left">
@@ -539,9 +539,10 @@
                 <!-- 핵심 규칙 및 패치 안내 -->
                 <div class="bg-neutral-900/65 border border-neutral-800/90 rounded-xl p-3 text-[11px] text-neutral-300 space-y-1">
                     <div class="font-bold text-red-400">📜 심연의 복도 업데이트 규칙</div>
-                    <div>• <span class="text-red-300 font-bold">술래 밸런스:</span> 술래는 달리기 기능이 없는 대신 기본 이동 속도가 생존자보다 <strong>1.2배</strong> 빠릅니다.</div>
-                    <div>• <span class="text-amber-300 font-bold">마지막 조각 변칙:</span> 저주받은 조각이 <strong>1개 남으면 1분마다</strong> 랜덤 위치로 순간이동합니다.</div>
-                    <div>• <span class="text-emerald-300 font-bold">앉기 [C] & 개구멍:</span> 앉기 키([C])로 저상 <strong>개구멍</strong>을 통과하고, <strong>배터리</strong>로 7초간 괴물 위치를 감지하세요.</div>
+                    <div>• <span class="text-red-300 font-bold">술래 밸런스:</span> 술래는 달리기 기능이 없는 대신 기본 이동 속도가 생존자보다 <strong>1.3배</strong> 빠릅니다.</div>
+                    <div>• <span class="text-cyan-300 font-bold">랜덤 출구 &amp; 조각 분산:</span> 새 게임마다 출구와 저주받은 조각 8개가 서로 멀리 떨어진 위치에 무작위로 배치됩니다.</div>
+                    <div>• <span class="text-amber-300 font-bold">마지막 조각 변칙:</span> 저주받은 조각이 <strong>1개 남으면 1분마다</strong> 랜덤 위치로 순간이동하며, <strong>7개 회수 시 달리기 발소리</strong>가 술래에게 들립니다.</div>
+                    <div>• <span class="text-emerald-300 font-bold">앉기 [C] &amp; 개구멍:</span> 앉기 키([C])로 저상 <strong>개구멍</strong>을 통과하고, <strong>배터리</strong>로 7초간 괴물 위치를 감지하세요.</div>
                 </div>
 
                 <div class="flex justify-end">
@@ -1159,7 +1160,7 @@
         const remoteAvatars = new Map();
 
         const SURVIVOR_BASE_SPEED = 3.7;
-        const MONSTER_SPEED_MULTIPLIER = 1.2;
+        const MONSTER_SPEED_MULTIPLIER = 1.3;
 
         const player = {
             pos: new THREE.Vector3(),
@@ -1172,7 +1173,7 @@
             speed: SURVIVOR_BASE_SPEED,
             crouchSpeed: 2.35,
             sprintSpeed: 6.5,
-            monsterSpeed: SURVIVOR_BASE_SPEED * MONSTER_SPEED_MULTIPLIER, // 술래는 달리기 없이 플레이어보다 1.2배 빠름
+            monsterSpeed: SURVIVOR_BASE_SPEED * MONSTER_SPEED_MULTIPLIER, // 술래는 달리기 없이 플레이어보다 1.3배 빠름
             stamina: 100,
             isExhausted: false,
             battery: 100,
@@ -1739,11 +1740,28 @@
 
             if (candidates.length === 0) return selected;
 
-            // 첫 번째 셀은 완전 무작위 선정
-            const firstIdx = Math.floor(Math.random() * candidates.length);
-            selected.push(candidates[firstIdx]);
+            // 첫 번째 셀 선정 시에도 제외 셀(출구 등)에서 최대한 먼 후보들 중 무작위 선택
+            if (excludedCells.length > 0) {
+                const initialScored = candidates.map(cCell => {
+                    let minExDist = Infinity;
+                    for (let k = 0; k < excludedCells.length; k++) {
+                        const ex = excludedCells[k];
+                        if (!ex) continue;
+                        const dEx = Math.hypot(cCell.x - ex.x, cCell.z - ex.z);
+                        if (dEx < minExDist) minExDist = dEx;
+                    }
+                    return { cell: cCell, score: minExDist };
+                });
+                initialScored.sort((a, b) => b.score - a.score);
+                const topInitial = initialScored.slice(0, Math.min(4, initialScored.length));
+                const firstPick = topInitial[Math.floor(Math.random() * topInitial.length)];
+                if (firstPick) selected.push(firstPick.cell);
+            } else {
+                const firstIdx = Math.floor(Math.random() * candidates.length);
+                selected.push(candidates[firstIdx]);
+            }
 
-            // 이후 셀들은 기존 선택된 셀들 및 제외 셀들과의 최소 거리 + 총 거리가 최대화되도록 분산 선택
+            // 이후 셀들은 기존 선택된 셀들 및 제외 셀(출구 등)과의 최소 거리가 최대화되도록 분산 선택
             while (selected.length < count && selected.length < candidates.length) {
                 const scored = [];
                 for (let i = 0; i < candidates.length; i++) {
@@ -1763,10 +1781,11 @@
                         const ex = excludedCells[k];
                         if (!ex) continue;
                         const dEx = Math.hypot(cCell.x - ex.x, cCell.z - ex.z);
-                        if (dEx < minDist * 0.85) minDist = dEx * 0.85;
+                        if (dEx < minDist) minDist = dEx;
+                        sumDist += dEx * 0.6;
                     }
 
-                    const score = minDist * 12 + sumDist;
+                    const score = minDist * 14 + sumDist;
                     scored.push({ cell: cCell, score });
                 }
 
@@ -1838,16 +1857,16 @@
             const chosenKiller = playerArr[randomIndex];
             net.killerId = chosenKiller.id;
 
-            // [요구사항 4] 탈출구 위치 매 판 랜덤 선정
+            // [요구사항 2] 새 게임마다 탈출구 위치를 외곽/막다른 길 후보 중 완전 무작위 선정
             const exitPool = EXIT_CANDIDATE_CELLS.length > 0 ? EXIT_CANDIDATE_CELLS : OPEN_CORRIDOR_CELLS;
             const chosenExitCell = exitPool[Math.floor(Math.random() * exitPool.length)];
 
-            // 플레이어 & 술래 원거리 분리 스폰 (탈출구 위치 제외)
-            const farPlayerSpawns = pickFarSeparatedCells(WALKABLE_SPAWN_CELLS, playerArr.length, [chosenExitCell]);
-
-            // [요구사항 3] 저주받은 조각 8개 위치를 탈출구/스폰과 겹치지 않으면서 서로 최대한 멀리 떨어지게 랜덤 배치
+            // 저주받은 조각 8개를 출구와 서로 최대한 멀리 떨어지게 랜덤 배치
             const relicSpawnPool = OPEN_CORRIDOR_CELLS.length >= TOTAL_RELICS ? OPEN_CORRIDOR_CELLS : WALKABLE_SPAWN_CELLS;
-            const chosenRelicSpawns = pickFarSeparatedCells(relicSpawnPool, TOTAL_RELICS, [chosenExitCell, ...farPlayerSpawns]);
+            const chosenRelicSpawns = pickFarSeparatedCells(relicSpawnPool, TOTAL_RELICS, [chosenExitCell]);
+
+            // 플레이어 & 술래 역시 출구 및 다른 플레이어와 멀리 떨어지도록 분산 스폰
+            const farPlayerSpawns = pickFarSeparatedCells(WALKABLE_SPAWN_CELLS, playerArr.length, [chosenExitCell]);
 
             playerArr.forEach((p, idx) => {
                 p.status = 'ALIVE';
@@ -1917,11 +1936,11 @@
             if (isMonster) {
                 titleEl.textContent = '술래 (원혼 괴물)';
                 titleEl.className = 'horror-font text-4xl sm:text-6xl font-black text-red-500 mb-4 glitch-title';
-                descEl.innerHTML = '달리기 키가 없는 대신 <span class="text-red-300 font-bold">기본 이동 속도가 생존자보다 1.2배 빠릅니다!</span><br><span class="text-amber-300 font-bold">저주받은 조각 1개 이상 회수</span> 시 위치/음파 감지가 해금됩니다.';
+                descEl.innerHTML = '달리기 키가 없는 대신 <span class="text-red-300 font-bold">기본 이동 속도가 생존자보다 1.3배 빠릅니다!</span><br><span class="text-amber-300 font-bold">저주받은 조각 1개 이상 회수</span> 시 위치/음파 감지가 해금됩니다.';
             } else {
                 titleEl.textContent = '생존자 (탐험가)';
                 titleEl.className = 'horror-font text-4xl sm:text-6xl font-black text-emerald-400 mb-4';
-                descEl.innerHTML = '무작위로 흩어진 <span class="text-red-300 font-bold">저주받은 조각 8개</span>를 회수해 랜덤 탈출구로 탈출하세요!<br>조각이 <span class="text-amber-300 font-bold">1개 남으면 1분마다 위치가 이동</span>하며, 술래는 기본 속도가 1.2배 빠릅니다!';
+                descEl.innerHTML = '출구와 멀리 흩어진 <span class="text-red-300 font-bold">저주받은 조각 8개</span>를 회수해 랜덤 출구로 탈출하세요!<br>조각이 <span class="text-amber-300 font-bold">1개 남으면 1분마다 위치가 이동</span>하며, 술래는 기본 속도가 1.3배 빠릅니다!';
             }
 
             gameState = 'ROLE_REVEAL';
@@ -2090,11 +2109,18 @@
 
         function isBlockedSoundForMonster(label) {
             if (!label) return false;
-            return label.includes('걷') || label.includes('배터리') || label.includes('앉');
+            if (label.includes('걷') || label.includes('배터리') || label.includes('앉')) return true;
+            // 저주받은 조각을 7개 이상 먹었을 때만 달리는 소리가 술래에게 들림
+            if (label.includes('달리기') && collectedCount < 7) return true;
+            return false;
         }
 
         function isMonsterDetectionUnlocked() {
             return collectedCount >= 1;
+        }
+
+        function canMonsterHearRunningSound() {
+            return collectedCount >= 7;
         }
 
         function emitPlayerSound(intensity, label, cooldownSec = 0.75) {
@@ -2425,8 +2451,8 @@
                 }
             }
 
-            const wantsSprint = isThreatened && !bot.isCrouching;
-            const speed = bot.isCrouching ? 2.2 : (wantsSprint ? 4.3 : 3.0);
+            // [요구사항 1] AI 술래도 동일하게 생존자 기본 속도의 1.3배 고정 속도로 이동
+            const speed = SURVIVOR_BASE_SPEED * MONSTER_SPEED_MULTIPLIER; // AI 술래도 달리기 없이 1.3배 일정 속도
             moveBotAlongPath(bot, ai, speed, dt);
 
             relics.forEach(rel => {
@@ -2465,8 +2491,8 @@
                 checkRoundWinConditions();
                 return;
             }
-
-            if (wantsSprint && isMonsterDetectionUnlocked()) {
+            // 달리기 발소리는 저주받은 조각을 7개 이상 먹었을 때만 술래에게 전달
+            if (wantsSprint && canMonsterHearRunningSound()) {
                 ai.sprintSoundTimer += dt;
                 if (ai.sprintSoundTimer >= 1.15) {
                     ai.sprintSoundTimer = 0;
@@ -3426,7 +3452,7 @@
             const isMoving = rawLen > 0.12;
             if (rawLen > 1) moveDir.normalize();
 
-            // 술래(MONSTER)는 달리기 키/기능이 전혀 없으며, 대신 생존자보다 1.2배 빠른 일정 속도로 이동
+            // 술래(MONSTER)는 달리기 키/기능이 전혀 없으며, 대신 생존자보다 1.3배 빠른 일정 속도로 이동
             const wantsSprint = !isMonster && (keys.shift || player.sprintToggle) && isMoving && !player.isExhausted && !player.isCrouching;
 
             if (!isMonster) {
@@ -3503,7 +3529,8 @@
                     player.stepTimer = 0;
                     audioEngine.playFootstep(wantsSprint, player.isCrouching);
 
-                    if (!isMonster && wantsSprint) {
+                    // 저주받은 조각을 7개 이상 먹었을 때만 달리는 소리가 술래에게 들림
+                    if (!isMonster && wantsSprint && canMonsterHearRunningSound()) {
                         emitPlayerSound(1.35, '다급한 달리기 발소리', 0.65);
                     }
                 }
@@ -3754,7 +3781,7 @@
                 exitLight.intensity = 2.4;
                 showHorrorWarning('모든 저주받은 조각이 회수되었다! 녹색 탈출구가 열렸다!');
             } else if (TOTAL_RELICS - collectedCount === 1) {
-                showHorrorWarning('마지막 조각 1개 남음! 이제 1분마다 위치가 바뀝니다!');
+                showHorrorWarning('마지막 조각 1개 남음 (7개 회수)! 이제 1분마다 위치가 바뀌며, 달리기 발소리가 술래에게 들립니다!');
             } else if (collectedCount === 1) {
                 showHorrorWarning('저주받은 조각 1개 회수! 술래 위치 감지가 해금되었습니다!');
             } else {
